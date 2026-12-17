@@ -12,7 +12,13 @@
   },
   "overrides": {
     "workbox-build": {
-      "glob": "14.0.3"
+      "glob": {
+        ".": "14.0.6",
+        "minimatch": "11.0.10"
+      },
+      "@rollup/plugin-terser": {
+        "terser": "5.51.3"
+      }
     }
   },
   "scripts": {
