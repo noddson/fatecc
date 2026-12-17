@@ -11,9 +11,9 @@ npm ci
 npm start
 ```
 
-Install scripts are reviewed in the project's `package.json`: the pinned esbuild setup script is allowed, and fsevents lifecycle scripts are denied. The optional prebuilt macOS watcher remains installed. Unknown dependency scripts stop installation for review; no global npm approval is needed.
+Install scripts are reviewed in the project's `package.json`. The fsevents lifecycle scripts are denied, and the optional prebuilt macOS watcher remains installed. Unknown dependency scripts stop installation for review.
 
-The current audit has no critical, high, or moderate findings, and `npm audit --omit=dev` is clean. Four low findings remain in one build-only dependency chain with no upstream patch. Do not run `npm audit fix --force`: its proposed fix downgrades the PWA plugin to an incompatible old release. See [dependency security status](docs/dependency-security.md).
+Run `npm audit --omit=dev` to check production dependencies and `npm audit` to include build and test tools. See [dependency security status](docs/dependency-security.md) for the previous audit and install-script review.
 
 Open **http://127.0.0.1:4173/fatecc/** for the production build. On macOS, you can also double-click **Start Fate.command** after installing Node. Keep the same address and port: browser storage belongs to its origin. Development (`npm run dev`) opens at **http://127.0.0.1:4173/**. The supplied PDF stays outside the built application.
 

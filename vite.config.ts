@@ -2,7 +2,7 @@ import { defineConfig } from 'vitest/config';
 import { loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
-import { createBuildVersion } from './scripts/build-version';
+import { createBuildVersion } from './scripts/build-version.ts';
 const buildVersion = createBuildVersion();
 export default defineConfig(({ command, mode }) => {
   const configuredBase = process.env.VITE_BASE_PATH || loadEnv(mode, process.cwd(), 'VITE_').VITE_BASE_PATH;
@@ -15,14 +15,19 @@ export default defineConfig(({ command, mode }) => {
     define: { __APP_VERSION__: JSON.stringify(buildVersion) },
     build: {
       chunkSizeWarningLimit: 800,
-      rollupOptions: {
+      rolldownOptions: {
         output: {
-          manualChunks(moduleId) {
-            if (moduleId.includes('/src/content/reference.json')) return 'fate-core-reference';
-            if (moduleId.includes('/src/content/accelerated-reference.json'))
-              return 'fate-accelerated-reference';
-            if (moduleId.includes('/node_modules/peerjs/')) return 'peerjs';
-            if (moduleId.includes('/node_modules/')) return 'vendor';
+          codeSplitting: {
+            groups: [
+              { name: 'fate-core-reference', test: /\/src\/content\/reference\.json$/, priority: 1 },
+              {
+                name: 'fate-accelerated-reference',
+                test: /\/src\/content\/accelerated-reference\.json$/,
+                priority: 1,
+              },
+              { name: 'peerjs', test: /\/node_modules\/peerjs\//, priority: 1 },
+              { name: 'vendor', test: /\/node_modules\// },
+            ],
           },
         },
       },
