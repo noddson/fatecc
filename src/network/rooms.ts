@@ -98,7 +98,7 @@ function base64(bytes: ArrayBuffer): string {
     .replace(/\//g, '_')
     .replace(/=+$/, '');
 }
-function unbase64(value: string): Uint8Array {
+function unbase64(value: string): Uint8Array<ArrayBuffer> {
   return Uint8Array.from(atob(value.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
 }
 export interface HostRoom {
@@ -136,7 +136,7 @@ export function rotateRoom(campaignId: string, room: HostRoom): HostRoom {
 }
 // Bind the identity proof to this connection, preventing a different endpoint from
 // forwarding a real host's challenge response to steal a saved device credential.
-function proofText(code: string, campaignId: string, nonce: string, sdp: string): Uint8Array {
+function proofText(code: string, campaignId: string, nonce: string, sdp: string): Uint8Array<ArrayBuffer> {
   const fingerprints = [
     ...new Set(sdp.split(/\r?\n/).filter((line) => line.startsWith('a=fingerprint:'))),
   ].sort();
